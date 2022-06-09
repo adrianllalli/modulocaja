@@ -1,0 +1,7 @@
+{
+  "name": "modulo_caja",
+  "integrations": {
+    "cordova": {}
+  },
+  "type": "angular"
+}

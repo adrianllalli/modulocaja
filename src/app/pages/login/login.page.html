@@ -1,0 +1,51 @@
+<ion-content class="contenido">
+  <ion-grid class="GridPrincipal">
+    <ion-row class="rowGrid">
+      <ion-col class="Espaciologo" size-lg="8" size-md="7" size-sm="0" size-xs="0">
+        <div class="logo">  
+          <img src="../../../assets/hola.png" alt="">
+        </div>
+      </ion-col>
+      <ion-col class="Espaciologin" size-lg="4" size-md="5" size-sm="12" size-xs="12">
+        <div class="loginContent">
+          <div class="logoAPP">
+            <img src="../../../assets/comedor unajma.png" alt="">
+          </div>
+          <form [formGroup]="LoginForm" (ngSubmit)="onLogin()" autocomplete="off">
+            <ion-item >
+              <ion-icon color="primary" slot="start" name="person"></ion-icon>&nbsp;&nbsp;
+              <ion-input maxlength="60" formControlName="email" name="email" type="email" placeholder="correo electrónico"></ion-input>
+            </ion-item>
+            <div class="mensajeError" *ngIf="email.invalid && (email.dirty || email.touched)">
+              <div *ngIf="!!email.errors.required">
+                <span> *Correo es requerido</span><br>
+              </div>
+              <div *ngIf="!!email.errors.pattern">
+                <span> *Ingrese correo válido</span><br>
+              </div>
+            </div>
+            <br>
+            <ion-item >
+              <ion-icon color="primary" slot="start" name="key"></ion-icon>&nbsp;&nbsp;
+              <ion-input maxlength="16" formControlName="password"  name="password" type="password" placeholder="contraseña"></ion-input>
+            </ion-item>
+            <div class="mensajeError" *ngIf="password.invalid && (password.dirty || password.touched)">
+              <div *ngIf="!!password.errors.required">
+                <span> *Contraseña es requerida</span>
+              </div>
+            </div>
+            <div class="mensajeError" *ngIf="mensaje">
+              <span>*{{mensaje}}</span>
+            </div>
+            <div class="botonLogin">
+              <ion-button fill="outline" color="primary" shape="round" type="submit">Iniciar Sesion</ion-button>
+            </div>
+          </form>
+
+
+        </div>       
+      </ion-col>
+      <ion-col size-lg="0" size-md="0" size-sm="0" size-xs="0"></ion-col>
+    </ion-row>
+  </ion-grid>
+</ion-content>

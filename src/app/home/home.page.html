@@ -1,0 +1,126 @@
+<ion-header [translucent]="true">
+    <ion-toolbar color="primary">
+        <ion-buttons slot="end" (click)="cerrarSesion()">
+            <ion-button>
+                <ion-label>SALIR</ion-label>&nbsp;
+                <ion-icon name="log-out-outline"></ion-icon>
+            </ion-button>
+        </ion-buttons>
+        <ion-title>MODULO DE PAGOS CAJA</ion-title>
+    </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" color="light">
+    <ion-grid>
+        <ion-row>
+            <ion-col size-lg="2" size-md="3" size-sm="1" size-xs="1"></ion-col>
+            <ion-col size-lg="8" size-md="6" size-sm="10" size-xs="10">
+                <div class="titulo">
+                    <h2>SEMANA SIGUIENTE - {{semanaAdelantada}}</h2>
+                </div>
+                <form [formGroup]="consultaForm">
+                    <ion-input formControlName="dni" placeholder="Ingrese DNI" class="dni" maxlength="8" type="text" (keyup)="ObtenerDato($event)"></ion-input>
+                    <div class="alertDanger" *ngIf="dni.invalid && (dni.dirty || dni.touched)">
+                        <div class="mensajeError" *ngIf="!!dni.errors.required">
+                            El DNI es necesario.
+                        </div>
+                        <div class="mensajeError" *ngIf="!!dni.errors.minlength">
+                            El DNI debe tener al menos 8 caracteres.
+                        </div>
+                        <div class="mensajeError" *ngIf="!!dni.errors.maxlength">
+                            El DNI debe tener maximo 8 caracteres.
+                        </div>
+                        <div class="mensajeError" *ngIf="!!dni.errors.pattern">
+                            El DNI debe ser numerico.
+                        </div>
+                    </div>
+                    <ion-card *ngIf="ExisteDNI==false && dni.valid">
+                        <ion-card-header>
+                            NO SE ENCONTRARON DATOS
+                        </ion-card-header>
+                    </ion-card>
+                    <ion-card *ngIf="ExisteDNI==true && dni.valid">
+                        <ion-grid>
+                            <ion-row class="ion-justify-content-center ion-align-items-center">
+                                <ion-col size-lg="4" class="fotoUsuario">
+                                    <img src="https://pngimage.net/wp-content/uploads/2018/06/icono-usuario-png-2.png">
+                                </ion-col>
+                                <ion-col size-lg="8">
+                                    <ion-card-header class="headerDatos">
+                                        <ion-item>
+                                            <ion-icon slot="start" color="primary" name="person-outline"></ion-icon>
+                                            <ion-label>{{dataComensal.nombres| titlecase}} {{dataComensal.apellidos| titlecase}}</ion-label>
+                                        </ion-item>
+                                        <ion-item>
+                                            <ion-icon slot="start" color="primary" name="body-outline"></ion-icon>
+                                            <ion-label>{{dataComensal.tipo}}</ion-label>
+                                        </ion-item>
+                                        <ion-item>
+                                            <ion-icon slot="start" color="primary" name="card-outline"></ion-icon>
+                                            <ion-label>{{dataComensal.dni}}</ion-label>
+                                        </ion-item>
+                                        <!-- <ion-card-title>{{dataComensal.nombres}} {{dataComensal.apellidos}}</ion-card-title>
+                                      <ion-card-title>{{dataComensal.tipo}}</ion-card-title>
+                                      <ion-card-title>{{dataComensal.dni}}</ion-card-title> -->
+                                    </ion-card-header>
+                                </ion-col>
+                            </ion-row>
+                        </ion-grid>
+                        <ion-card-content>
+                            <div *ngIf="ExistePago==true">
+                                <ion-item color="success">
+                                    <ion-label slot="end">USUARIO YA PAGÓ</ion-label>
+                                </ion-item>
+                            </div>
+                            <ion-item-divider *ngIf="ExistePago==false">
+                                <ion-label color="primary">Cantidad de dias de consumo</ion-label>
+                            </ion-item-divider> <br>
+                            <div class="botones" *ngIf="ExistePago==false">
+                                <ion-button *ngIf="seleccionado!=1" (click)="seleccion(1)" fill="outline">01 Día</ion-button>
+                                <ion-button *ngIf="seleccionado==1">01 Día</ion-button>
+                                <ion-button *ngIf="seleccionado!=2" (click)="seleccion(2)" fill="outline">02 Días</ion-button>
+                                <ion-button *ngIf="seleccionado==2">02 Días</ion-button>
+                                <ion-button *ngIf="seleccionado!=3" (click)="seleccion(3)" fill="outline">03 Días</ion-button>
+                                <ion-button *ngIf="seleccionado==3">03 Días</ion-button>
+                                <ion-button *ngIf="seleccionado!=4" (click)="seleccion(4)" fill="outline">04 Días</ion-button>
+                                <ion-button *ngIf="seleccionado==4">04 Días</ion-button>
+                                <ion-button *ngIf="seleccionado!=5" (click)="seleccion(5)" fill="outline">05 Días</ion-button>
+                                <ion-button *ngIf="seleccionado==5">05 Días</ion-button>
+                            </div>
+                            <ion-item class="monto" slot="end" *ngIf="ExistePago==false">
+                                <!-- <ion-label *ngIf="montoPagar">Total a pagar: S/. {{montoPagar | number: '1.2-2'}}</ion-label> -->
+                                <ion-input readonly value="Total a pagar: S/. {{montoPagar | number: '1.2-2'}}"></ion-input>
+                            </ion-item>
+                        </ion-card-content>
+                        <div class="confirmar" *ngIf="ExistePago==false">
+                            <ion-button (click)="guardarDatos()">Confirmar</ion-button>
+                        </div>
+                    </ion-card>
+                </form>
+            </ion-col>
+            <ion-col size-lg="2" size-md="3" size-sm="1" size-xs="1"></ion-col>
+        </ion-row>
+    </ion-grid>
+    <ion-card class="cardHistorial">
+        <ion-card-header color="primary">
+            <ion-item color="primary">
+                <ion-card-subtitle>Historial de pagos</ion-card-subtitle>
+                <ion-input style="text-align: right" slot="end" readonly value="S/. {{totalPago | number: '1.2-2'}}"></ion-input>
+            </ion-item>
+        </ion-card-header>
+
+        <ion-list>
+            <ion-item lines="none">
+                <ion-label>Nombres</ion-label>
+                <ion-label slot="end" class="montopago">S/.</ion-label>
+            </ion-item>
+            <ion-item *ngFor="let pago of Pagados">
+                <ion-avatar slot="start">
+                    <img src="https://pngimage.net/wp-content/uploads/2018/06/icono-usuario-png-2.png">
+                </ion-avatar>
+                <ion-label>{{pago.nombres | titlecase}} {{pago.apellidos | titlecase}}</ion-label>
+                <ion-label slot="end" class="montopago">S/. {{pago.montoPagado | number: '1.2-2'}}</ion-label>
+            </ion-item>
+        </ion-list>
+    </ion-card>
+</ion-content>

@@ -1,0 +1,74 @@
+* {
+    margin: 0px;
+    padding: 0px;
+    border: 0px;
+}
+ion-grid{
+    margin: 0px;
+    height: 100%;
+    padding: 0px;
+    border: 0px;
+}
+ion-row{
+    margin: 0px;
+    padding: 0px;
+    border: 0px;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    vertical-align: middle;
+    align-content: center;
+    align-items: center;
+}
+.logo{
+    text-align: center;
+    img{
+        height: 40%;
+        width: 40%;
+    }
+}
+ion-item {
+    border-radius: 3px;
+    margin: 15px;
+}
+.botonLogin{
+    margin: 0 auto;
+    text-align: center;
+}
+.Espaciologo{
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-content: center;
+    vertical-align: middle;
+    align-items: center;
+    background-image: url('../../../assets/fondoLogin.png');
+    background-size: 100% 100%;
+}
+
+.Espaciologin{
+    height: 100%;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-content: center;
+    vertical-align: middle;
+    align-items: center;
+    .loginContent{
+        width:80%;
+    }
+}
+
+.logoAPP{
+    height: 30%;
+    width: 30%;
+    text-align: center;
+    margin: 0 auto;
+}
+
+.mensajeError {
+    color: red;
+    font-size: 13px;
+    font-weight: bold;
+    margin-left: 15px;
+}
